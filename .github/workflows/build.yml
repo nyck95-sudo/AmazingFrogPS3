@@ -27,11 +27,11 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/ps3dev/ps3dev.git /tmp/ps3dev
 
-      - name: Verificar scripts
+      - name: Analisar instalador PS3DEV
         run: |
           cd /tmp/ps3dev
-          ls -la
-          test -f build-all.sh && echo "Script de instalação encontrado"
+          echo "=== CONFIGURAÇÃO DO INSTALADOR ==="
+          sed -n '1,180p' build-all.sh
 
       - name: Verificar compilador
         run: |
