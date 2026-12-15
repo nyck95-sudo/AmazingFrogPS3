@@ -18,29 +18,42 @@ jobs:
       - name: Instalar dependências
         run: |
           sudo apt-get update
-          sudo apt-get install -y git build-essential autoconf automake \
-            bison flex libelf-dev texinfo libncurses5-dev patch \
-            python3 wget zlib1g-dev libtool libgmp-dev pkg-config \
-            libssl-dev clang
+          sudo apt-get install -y \
+            git build-essential autoconf automake \
+            bison flex libelf-dev texinfo \
+            libncurses5-dev patch python3 \
+            wget zlib1g-dev libtool libtool-bin \
+            libgmp-dev pkg-config libssl-dev clang \
+            subversion bzip2 python-is-python3 \
+            python3-setuptools
 
       - name: Baixar PS3DEV
         run: |
           git clone --depth 1 https://github.com/ps3dev/ps3dev.git /tmp/ps3dev
 
-      - name: Instalar compilador PS3
+      - name: Instalar Toolchain, PSL1GHT e bibliotecas
         run: |
           export PS3DEV=/tmp/ps3dev-install
+          export PSL1GHT=$PS3DEV
           export PS3DEV_ROOT_DIR=/tmp/ps3dev
           export PS3DEV_BUILD_DIR=/tmp/ps3dev/build
+          export PS3TOOLCHAIN_RELEASE_TAG=nightly-2026-10-11
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
-          cd /tmp/ps3dev
-          ./build-all.sh 
 
-      - name: Verificar compilador
+          cd /tmp/ps3dev
+          ./build-all.sh
+
+      - name: Verificar compiladores
         run: |
-          if command -v ppu-gcc >/dev/null 2>&1; then
-            ppu-gcc --version
-          else
-            echo "PPU-GCC ainda não instalado"
-          fi
+          export PS3DEV=/tmp/ps3dev-install
+          export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
+
+          ppu-gcc --version
+          spu-gcc --version
+
+      - name: Verificar ferramentas PSL1GHT
+        run: |
+          test -f /tmp/ps3dev-install/ppu_rules
+          test -f /tmp/ps3dev-install/base_rules
+          echo "Ferramentas PSL1GHT encontradas"
           
