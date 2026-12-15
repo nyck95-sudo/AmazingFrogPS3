@@ -1,11 +1,11 @@
 
-
 name: AmazingFrogPS3 Build
 
-on:
+'on':
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
