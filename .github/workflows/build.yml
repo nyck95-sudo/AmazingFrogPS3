@@ -54,20 +54,27 @@ jobs:
           test -f "$PSL1GHT/ppu_rules"
           test -f "$PSL1GHT/base_rules"
 
-      - name: Compilar AmazingFrogPS3
+      - name: Compilar e criar PKG
         run: |
           export PS3DEV=/tmp/ps3dev-install
           export PSL1GHT=$PS3DEV
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
 
           make clean
-          make LD=ppu-gcc AmazingFrogPS3.elf
-          ls -lh AmazingFrogPS3.elf
+          make LD=ppu-gcc pkg
 
-      - name: Salvar executável ELF
+          ls -lh AmazingFrogPS3.elf
+          ls -lh AmazingFrogPS3.self
+          ls -lh AmazingFrogPS3.pkg
+
+      - name: Salvar arquivos do PS3
         uses: actions/upload-artifact@v4
         with:
-          name: AmazingFrogPS3-ELF
-          path: AmazingFrogPS3.elf
+          name: AmazingFrogPS3-PS3-PKG
+          path: |
+            AmazingFrogPS3.pkg
+            AmazingFrogPS3.elf
+            AmazingFrogPS3.self
           if-no-files-found: error
+          
           
