@@ -18,10 +18,17 @@ jobs:
       - name: Instalar dependências
         run: |
           sudo apt-get update
-          sudo apt-get install -y git make gcc g++ python3
+          sudo apt-get install -y autoconf automake bison flex gcc make \
+            libelf-dev texinfo libncurses5-dev patch python3 wget \
+            zlib1g-dev libtool libgmp-dev pkg-config g++ libssl-dev clang
 
-      - name: Verificar estrutura
+      - name: Baixar PS3DEV
         run: |
-          echo "AmazingFrogPS3"
-          find . -maxdepth 3 -type f
-          
+          git clone --depth 1 https://github.com/ps3dev/ps3dev.git /tmp/ps3dev
+          echo "PS3DEV baixado!"
+
+      - name: Verificar arquivos
+        run: |
+          ls -la /tmp/ps3dev
+
+        
