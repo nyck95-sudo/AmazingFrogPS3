@@ -27,11 +27,14 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/ps3dev/ps3dev.git /tmp/ps3dev
 
-      - name: Analisar instalador PS3DEV
+      
+      - name: Listar etapas PS3DEV
         run: |
           cd /tmp/ps3dev
-          echo "=== CONFIGURAÇÃO DO INSTALADOR ==="
-          sed -n '181,360p' build-all.sh
+          export PS3DEV=/tmp/ps3dev-install
+          export PSL1GHT=$PS3DEV
+          ./build-all.sh --list
+          
 
       - name: Verificar compilador
         run: |
