@@ -27,19 +27,10 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/ps3dev/ps3dev.git /tmp/ps3dev
 
-      
-      
-      - name: Analisar etapas de compilação
+      - name: Instalar compilador PS3
         run: |
           cd /tmp/ps3dev
-          echo "=== PS3 TOOLCHAIN ==="
-          sed -n '1,220p' scripts/001-ps3toolchain.sh
-          echo "=== PSL1GHT ==="
-          sed -n '1,180p' scripts/002-psl1ght.sh
-          echo "=== PS3 LIBRARIES ==="
-          sed -n '1,180p' scripts/003-ps3libraries.sh
-          
-          
+          ./build-all.sh 1
 
       - name: Verificar compilador
         run: |
