@@ -10,18 +10,28 @@ OFILES = \
 	source/physics.o \
 	source/controller.o
 
-CFLAGS = -I$(PS3DEV)/ppu/include -std=gnu99 -O2 -Wall
-
-LDFLAGS =
+TITLE = Amazing Frog PS3
+APPID = AMFR00001
+CONTENTID = UP0001-AMFR00001_00-0000000000000000
 
 BUILDDIR = build
 
-TITLE = Amazing Frog PS3
-APPID = AMFR00001
+CFLAGS += -std=gnu99 -O2 -Wall
+CFLAGS += -D__PSL1GHT__
+
+LDFLAGS +=
 
 include $(PSL1GHT)/ppu_rules
+
+.PHONY: all pkg clean
+
+all: $(TARGET).elf
 
 pkg: $(TARGET).pkg
 
 clean:
-	rm -rf $(TARGET).elf $(TARGET).self $(TARGET).pkg $(BUILDDIR)
+	rm -rf $(TARGET).elf $(TARGET).self $(TARGET).fake.self
+	rm -rf $(TARGET).pkg $(TARGET).gnpdrm.pkg
+	rm -rf $(BUILDDIR)
+	rm -f source/*.o
+
