@@ -31,7 +31,7 @@ jobs:
         run: |
           cd /tmp/ps3dev
           echo "=== CONFIGURAÇÃO DO INSTALADOR ==="
-          sed -n '1,180p' build-all.sh
+          sed -n '181,360p' build-all.sh
 
       - name: Verificar compilador
         run: |
