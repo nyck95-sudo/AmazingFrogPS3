@@ -34,7 +34,7 @@ jobs:
           export PS3DEV_BUILD_DIR=/tmp/ps3dev/build
           export PATH="$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH"
           cd /tmp/ps3dev
-          ./build-all.sh 1
+          ./build-all.sh 2
 
       - name: Verificar compilador
         run: |
