@@ -1,8 +1,5 @@
-#include <stdio.h>
 
-#ifdef __PSL1GHT__
-#include <rsx/rsx.h>
-#endif
+#include <stdio.h>
 
 void renderer_init(void)
 {
@@ -11,10 +8,11 @@ void renderer_init(void)
 
 void renderer_clear(void)
 {
-    /* Limpeza do quadro de renderização */
+    /* Limpeza do quadro de renderizacao */
 }
 
 void renderer_shutdown(void)
 {
     printf("Renderer finalizado\n");
 }
+
