@@ -22,7 +22,7 @@ CFLAGS += -D__PSL1GHT__
 LDFLAGS +=
 
 include $(PSL1GHT)/ppu_rules
-
+CFLAGS += $(LIBPSL1GHT_INC)
 .PHONY: all pkg clean
 
 all: $(TARGET).elf
