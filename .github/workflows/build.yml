@@ -1,1 +1,27 @@
 
+
+name: AmazingFrogPS3 Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Instalar dependências
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git make gcc g++ python3
+
+      - name: Verificar estrutura
+        run: |
+          echo "AmazingFrogPS3"
+          find . -maxdepth 3 -type f
+          
